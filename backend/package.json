@@ -1,0 +1,62 @@
+{
+  "name": "biodiversity-backend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "commonjs",
+  "engines": {
+    "node": "24.x"
+  },
+  "scripts": {
+    "dev": "node --watch src/server.js",
+    "start": "node src/server.js",
+    "test": "jest --runInBand",
+    "lint": "eslint .",
+    "db:check": "node scripts/checkDatabase.js",
+    "admin:create-initial": "node scripts/createInitialAdmin.js",
+    "db:migrate": "sequelize-cli db:migrate",
+    "db:status": "sequelize-cli db:migrate:status",
+    "db:undo": "sequelize-cli db:migrate:undo",
+    "migration:create": "sequelize-cli migration:generate",
+    "device:provision": "node scripts/provisionDevice.js",
+    "proof:setup": "node scripts/iotProof.js setup",
+    "proof:upgrade": "node scripts/iotProof.js upgrade",
+    "proof:up": "node scripts/iotProof.js up",
+    "proof:migrate": "node scripts/iotProof.js migrate",
+    "proof:provision": "node scripts/iotProof.js provision",
+    "proof:iot-clients": "node scripts/iotClients.js",
+    "proof:start": "node scripts/iotProof.js start",
+    "proof:check": "node scripts/iotProof.js check",
+    "proof:down": "node scripts/iotProof.js down",
+    "test:integration": "node scripts/iotProof.js integration"
+  },
+  "jest": {
+    "testEnvironment": "node",
+    "testMatch": [
+      "<rootDir>/tests/**/*.test.js"
+    ],
+    "clearMocks": true
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1171.0",
+    "bcrypt": "^6.0.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.5",
+    "express": "^5.2.1",
+    "express-rate-limit": "^8.7.0",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mqtt": "^5.16.0",
+    "mysql2": "^3.24.5",
+    "nodemailer": "^10.3.1",
+    "sequelize": "^6.37.8",
+    "socket.io": "^4.8.4"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.12.0",
+    "globals": "^17.13.0",
+    "jest": "^30.5.2",
+    "sequelize-cli": "^6.6.5",
+    "supertest": "^7.3.1"
+  }
+}

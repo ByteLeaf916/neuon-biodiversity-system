@@ -1,0 +1,17 @@
+node_modules
+**/node_modules
+dist
+**/dist
+dist-ssr
+.git
+.vscode
+.idea
+.agents
+.codex
+.env
+.env.*
+*.local
+.local
+*.log
+coverage
+backend

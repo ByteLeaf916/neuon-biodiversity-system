@@ -1,0 +1,14 @@
+
+# AI Model and Machine Learning
+tensorflow
+numpy
+scikit-learn
+matplotlib
+pillow
+
+# Backend API
+fastapi
+uvicorn[standard]
+python-multipart
+
+# Image and Data Processing

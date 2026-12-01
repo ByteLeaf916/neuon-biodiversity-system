@@ -1,0 +1,52 @@
+services:
+  backend:
+    profiles: [backend]
+    build:
+      context: ./backend
+    ports:
+      - "${BACKEND_BIND_ADDRESS:-127.0.0.1}:${BACKEND_PORT:-3000}:3000"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+    env_file:
+      - path: ./backend/.env
+        required: false
+    volumes:
+      - ./backend/src:/app/src
+      - ./backend/tests:/app/tests
+      - ./.local/uploads:/app/.local/uploads
+    init: true
+
+  web:
+    build:
+      context: .
+      dockerfile: docker/integrated-web.Dockerfile
+      target: development
+    ports:
+      - "127.0.0.1:${DEV_PORT:-5173}:5173"
+    environment:
+      VITE_USE_POLLING: "true"
+      VITE_API_URL: "${VITE_API_URL:-http://localhost:3000/api}"
+      VITE_CARTO_API_KEY: "${VITE_CARTO_API_KEY:-}"
+    volumes:
+      - ./biodiversity-web/src:/workspace/biodiversity-web/src
+      - ./biodiversity-web/index.html:/workspace/biodiversity-web/index.html
+      - ./biodiversity-web/vite.config.ts:/workspace/biodiversity-web/vite.config.ts
+      - ./biodiversity-web/tsconfig.json:/workspace/biodiversity-web/tsconfig.json
+      - ./biodiversity-web/tsconfig.app.json:/workspace/biodiversity-web/tsconfig.app.json
+      - ./biodiversity-web/tsconfig.node.json:/workspace/biodiversity-web/tsconfig.node.json
+      - ./src/components/AdminDashboard.tsx:/workspace/src/components/AdminDashboard.tsx
+    init: true
+
+  production:
+    profiles: [production]
+    build:
+      context: .
+      dockerfile: docker/integrated-web.Dockerfile
+      target: production
+      args:
+        VITE_API_URL: "${VITE_API_URL:-http://localhost:3000/api}"
+        VITE_CARTO_API_KEY: "${VITE_CARTO_API_KEY:-}"
+    ports:
+      - "127.0.0.1:${PROD_PORT:-8081}:80"
+    restart: unless-stopped

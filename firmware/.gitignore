@@ -1,0 +1,3 @@
+iot_node/secrets.h
+iot_node/mqtt_ca_cert.h
+build/

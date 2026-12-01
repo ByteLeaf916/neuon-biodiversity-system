@@ -1,0 +1,39 @@
+name: neuon-mqtt-proof
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_DATABASE: biodiversity_mqtt_proof
+      MYSQL_USER: biodiversity_proof
+      MYSQL_PASSWORD: ${PROOF_DB_PASSWORD:?Run npm run proof:setup first}
+      MYSQL_ROOT_PASSWORD: ${PROOF_DB_ROOT_PASSWORD:?Run npm run proof:setup first}
+    ports:
+      - "127.0.0.1:13306:3306"
+    volumes:
+      - proof-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "--silent"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+  mosquitto:
+    image: eclipse-mosquitto:2
+    ports:
+      - "127.0.0.1:18884:8883"
+      # Optional second address so an ESP32 on the same hotspot can connect. Set PROOF_MQTT_LAN_BIND to the
+      # laptop's IPv4 on that network in .local/iot-proof/compose.env. The default is harmless loopback.
+      - "${PROOF_MQTT_LAN_BIND:-127.0.0.2}:18884:8883"
+    volumes:
+      - ./.local/iot-proof/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - ./.local/iot-proof/passwords:/mosquitto/config/passwords:ro
+      - ./.local/iot-proof/acl:/mosquitto/config/acl:ro
+      - ./.local/iot-proof/tls:/mosquitto/config/tls:ro
+    healthcheck:
+      test: ["CMD-SHELL", "netstat -lnt | grep -q ':8883 '"]
+      interval: 3s
+      timeout: 3s
+      retries: 15
+
+volumes:
+  proof-mysql-data:

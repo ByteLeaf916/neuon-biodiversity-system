@@ -1,0 +1,12 @@
+services:
+  backend:
+    environment:
+      MQTT_ENABLED: "true"
+      MQTT_URL: mqtts://172.20.10.2:18884
+      MQTT_CA_FILE: /run/secrets/neuon-mqtt-ca.crt
+      MQTT_USERNAME: ${MQTT_USERNAME:?Provide the ignored proof backend MQTT username}
+      MQTT_PASSWORD: ${MQTT_PASSWORD:?Provide the ignored proof backend MQTT password}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - ./.local/iot-proof/tls/ca.crt:/run/secrets/neuon-mqtt-ca.crt:ro

@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+@media print {
+  body:has(#demo-qr-tag) * {
+    visibility: hidden;
+  }
+
+  body:has(#demo-qr-tag) #demo-qr-tag,
+  body:has(#demo-qr-tag) #demo-qr-tag * {
+    visibility: visible;
+  }
+
+  #demo-qr-tag {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    border: 0;
+    background: white;
+  }
+}

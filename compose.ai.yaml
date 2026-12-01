@@ -1,0 +1,22 @@
+services:
+  backend:
+    environment:
+      AI_SERVICE_URL: http://ai:8000
+      AI_TIMEOUT_MS: "30000"
+    depends_on:
+      ai:
+        condition: service_healthy
+
+  ai:
+    build:
+      context: ./SarawakPlantAI/ai
+    profiles: [ai]
+    ports:
+      - "127.0.0.1:${AI_PORT:-8000}:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    restart: unless-stopped

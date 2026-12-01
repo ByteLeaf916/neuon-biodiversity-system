@@ -1,0 +1,7 @@
+# Models are large binaries; copy them in locally (see README).
+models/*.onnx
+# Evidence photos can show people; never commit them.
+captures/
+.env
+__pycache__/
+.venv/

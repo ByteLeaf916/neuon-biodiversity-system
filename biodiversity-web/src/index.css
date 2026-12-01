@@ -1,0 +1,4 @@
+@import "tailwindcss";
+@source "../../src/components";
+
+@import "leaflet/dist/leaflet.css";

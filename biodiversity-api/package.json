@@ -1,0 +1,20 @@
+{
+  "name": "biodiversity-api",
+  "version": "1.0.0",
+  "description": "Legacy prototype REST API (TiDB/MySQL) retained for reference. The supported API lives in ../backend.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "dev": "node --env-file-if-exists=.env --watch server.js"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "engines": {
+    "node": "24.x"
+  },
+  "dependencies": {
+    "cors": "^2.8.6",
+    "express": "^5.2.1",
+    "mysql2": "^3.24.5"
+  }
+}
